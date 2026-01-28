@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Solar System - 8 Planets</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-globe-americas"></i> Interactive Solar System</h1>
+            <p class="subtitle">Explore Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus & Neptune</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="solar-system-container">
+                <div class="sun">
+                    <div class="sun-core"></div>
+                    <div class="sun-glare"></div>
+                    <div class="sun-label">SUN</div>
+                </div>
+                
+                <!-- Planets will be added dynamically with JavaScript -->
+                <div id="planet-container"></div>
+                
+                <!-- Orbit lines -->
+                <div class="orbit" id="orbit-1"></div>
+                <div class="orbit" id="orbit-2"></div>
+                <div class="orbit" id="orbit-3"></div>
+                <div class="orbit" id="orbit-4"></div>
+                <div class="orbit" id="orbit-5"></div>
+                <div class="orbit" id="orbit-6"></div>
+                <div class="orbit" id="orbit-7"></div>
+                <div class="orbit" id="orbit-8"></div>
+            </div>
+            
+            <div class="controls-panel">
+                <h2><i class="fas fa-cogs"></i> System Controls</h2>
+                
+                <div class="control-group">
+                    <label for="speed-control">Orbit Speed:</label>
+                    <input type="range" id="speed-control" min="0" max="100" value="50">
+                    <span id="speed-value">Normal</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="size-control">Planet Size:</label>
+                    <input type="range" id="size-control" min="10" max="200" value="100">
+                    <span id="size-value">Normal</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="distance-control">Orbit Distance:</label>
+                    <input type="range" id="distance-control" min="50" max="150" value="100">
+                    <span id="distance-value">Normal</span>
+                </div>
+                
+                <div class="control-buttons">
+                    <button id="play-pause" class="btn">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="reset-view" class="btn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <button id="toggle-orbits" class="btn">
+                        <i class="fas fa-circle"></i> Hide Orbits
+                    </button>
+                    <button id="toggle-labels" class="btn">
+                        <i class="fas fa-tag"></i> Hide Labels
+                    </button>
+                </div>
+                
+                <div class="quick-facts">
+                    <h3><i class="fas fa-lightbulb"></i> Quick Facts</h3>
+                    <div class="facts-container">
+                        <div class="fact-card">
+                            <i class="fas fa-thermometer-full"></i>
+                            <h4>Hottest Planet</h4>
+                            <p>Venus (462°C)</p>
+                        </div>
+                        <div class="fact-card">
+                            <i class="fas fa-expand"></i>
+                            <h4>Largest Planet</h4>
+                            <p>Jupiter</p>
+                        </div>
+                        <div class="fact-card">
+                            <i class="fas fa-ring"></i>
+                            <h4>Most Rings</h4>
+                            <p>Saturn</p>
+                        </div>
+                        <div class="fact-card">
+                            <i class="fas fa-wind"></i>
+                            <h4>Windiest</h4>
+                            <p>Neptune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <h2><i class="fas fa-info-circle"></i> Planet Information</h2>
+                <div class="planet-info-placeholder">
+                    <div class="default-info">
+                        <i class="fas fa-hand-pointer"></i>
+                        <h3>Click on a planet to see details</h3>
+                        <p>Select any planet in the solar system model to learn about its characteristics, size, and orbital period.</p>
+                    </div>
+                    <div id="planet-info" class="planet-info"></div>
+                </div>
+                
+                <div class="planet-comparison">
+                    <h3><i class="fas fa-balance-scale"></i> Size Comparison</h3>
+                    <div class="comparison-bar">
+                        <div class="comparison-planet" style="width: 10%; background-color: #A9A9A9;" title="Mercury">
+                            <span>M</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 15%; background-color: #FFA500;" title="Venus">
+                            <span>V</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 16%; background-color: #1E90FF;" title="Earth">
+                            <span>E</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 13%; background-color: #FF4500;" title="Mars">
+                            <span>M</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 45%; background-color: #FFD700;" title="Jupiter">
+                            <span>J</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 40%; background-color: #F0E68C;" title="Saturn">
+                            <span>S</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 30%; background-color: #AFEEEE;" title="Uranus">
+                            <span>U</span>
+                        </div>
+                        <div class="comparison-planet" style="width: 29%; background-color: #4169E1;" title="Neptune">
+                            <span>N</span>
+                        </div>
+                    </div>
+                    <p class="comparison-note">Relative sizes of the 8 planets (not to scale with distances)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="planet-details-panel">
+            <h2><i class="fas fa-list"></i> All 8 Planets</h2>
+            <div class="planets-grid">
+                <!-- Planets will be added by JavaScript -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>Interactive Solar System Model | Created by eungobs</p>
+            <p class="footer-note">This model shows the 8 planets of our solar system in their relative orbits around the Sun</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
