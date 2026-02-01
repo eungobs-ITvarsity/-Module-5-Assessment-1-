@@ -1,4 +1,25 @@
-// Solar System Data
+/* 
+============================================
+SOLAR SYSTEM APP - MAIN JAVASCRIPT FILE
+============================================
+Author: eungobs
+Description: This file handles all the interactive
+             functionality of the solar system visualization.
+             
+Features:
+    - Planet orbit animation
+    - User controls (speed, size, distance)
+    - Planet selection and information display
+    - Keyboard shortcuts
+    - Responsive adjustments
+    - Home button scroll to Explore section
+============================================
+*/
+
+// ==========================================
+// PLANET DATA ARRAY
+// Contains all information for the 8 planets
+// ==========================================
 const planets = [
     {
         name: "Mercury",
@@ -15,7 +36,8 @@ const planets = [
             "Surface Temp": "-173°C to 427°C",
             "Moons": "None"
         },
-        type: "Terrestrial"
+        type: "Terrestrial",
+        pageUrl: "mercury.html"
     },
     {
         name: "Venus",
@@ -32,7 +54,8 @@ const planets = [
             "Surface Temp": "462°C",
             "Moons": "None"
         },
-        type: "Terrestrial"
+        type: "Terrestrial",
+        pageUrl: "venus.html"
     },
     {
         name: "Earth",
@@ -49,7 +72,8 @@ const planets = [
             "Surface Temp": "-88°C to 58°C",
             "Moons": "1 (The Moon)"
         },
-        type: "Terrestrial"
+        type: "Terrestrial",
+        pageUrl: "earth.html"
     },
     {
         name: "Mars",
@@ -66,7 +90,8 @@ const planets = [
             "Surface Temp": "-87°C to -5°C",
             "Moons": "2 (Phobos & Deimos)"
         },
-        type: "Terrestrial"
+        type: "Terrestrial",
+        pageUrl: "mars.html"
     },
     {
         name: "Jupiter",
@@ -83,7 +108,8 @@ const planets = [
             "Moons": "79+ known",
             "Ring System": "Faint"
         },
-        type: "Gas Giant"
+        type: "Gas Giant",
+        pageUrl: "jupiter.html"
     },
     {
         name: "Saturn",
@@ -100,7 +126,8 @@ const planets = [
             "Moons": "82+ known",
             "Rings": "Prominent"
         },
-        type: "Gas Giant"
+        type: "Gas Giant",
+        pageUrl: "saturn.html"
     },
     {
         name: "Uranus",
@@ -117,7 +144,8 @@ const planets = [
             "Rotation": "Sideways (98° tilt)",
             "Moons": "27 known"
         },
-        type: "Ice Giant"
+        type: "Ice Giant",
+        pageUrl: "uranus.html"
     },
     {
         name: "Neptune",
@@ -134,11 +162,14 @@ const planets = [
             "Winds": "Up to 2,100 km/h",
             "Moons": "14 known"
         },
-        type: "Ice Giant"
+        type: "Ice Giant",
+        pageUrl: "neptune.html"
     }
 ];
 
-// Global variables
+// ==========================================
+// GLOBAL STATE VARIABLES
+// ==========================================
 let animationId = null;
 let isAnimating = true;
 let speedMultiplier = 1;
@@ -149,7 +180,9 @@ let showLabels = true;
 let selectedPlanet = null;
 let time = 0;
 
-// DOM Elements
+// ==========================================
+// DOM ELEMENT REFERENCES
+// ==========================================
 const planetContainer = document.getElementById('planet-container');
 const speedControl = document.getElementById('speed-control');
 const speedValue = document.getElementById('speed-value');
@@ -163,124 +196,96 @@ const toggleOrbitsBtn = document.getElementById('toggle-orbits');
 const toggleLabelsBtn = document.getElementById('toggle-labels');
 const planetInfoDiv = document.getElementById('planet-info');
 const defaultInfo = document.querySelector('.default-info');
-const planetsGrid = document.querySelector('.planets-grid');
+const homeBtn = document.getElementById('home-btn');
+const exploreSection = document.getElementById('explore');
+const scrollTopBtn = document.getElementById('scroll-top');
 
-// Initialize the solar system
+// ==========================================
+// INITIALIZATION
+// ==========================================
 function initSolarSystem() {
-    // Create planet elements in the solar system
+    console.log("Initializing Solar System...");
+    
+    if (!planetContainer) {
+        console.log("Not on main page, skipping initialization");
+        return;
+    }
+    
     planets.forEach((planet, index) => {
         createPlanetElement(planet, index);
     });
     
-    // Create planet cards in the details panel
-    createPlanetCards();
-    
-    // Set up event listeners
     setupEventListeners();
     
-    // Start animation
     animate();
     
-    // Show orbits by default
     updateOrbitsVisibility();
+    updateLabelsVisibility();
     
-    // Select Earth by default
     setTimeout(() => {
-        selectPlanet(planets[2], 2); // Earth is at index 2
+        selectPlanet(planets[2], 2);
     }, 500);
+    
+    console.log("Solar System initialized successfully!");
 }
 
-// Create a planet element in the solar system visualization
+// ==========================================
+// CREATE PLANET ELEMENT
+// ==========================================
 function createPlanetElement(planet, index) {
     const planetDiv = document.createElement('div');
     planetDiv.className = 'planet';
     planetDiv.dataset.index = index;
     planetDiv.dataset.name = planet.name.toLowerCase();
     
-    // Set position and size
     updatePlanetPosition(planetDiv, planet, index);
     
-    // Add label
     const label = document.createElement('div');
     label.className = 'planet-label';
     label.textContent = planet.name;
     label.style.opacity = showLabels ? '1' : '0';
     planetDiv.appendChild(label);
     
-    // Add click event
-    planetDiv.addEventListener('click', () => selectPlanet(planet, index));
+    planetDiv.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectPlanet(planet, index);
+    });
+    
+    planetDiv.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        window.location.href = planet.pageUrl;
+    });
     
     planetContainer.appendChild(planetDiv);
 }
 
-// Create planet cards in the details panel
-function createPlanetCards() {
-    planets.forEach((planet, index) => {
-        const planetCard = document.createElement('div');
-        planetCard.className = 'planet-card';
-        planetCard.dataset.index = index;
-        
-        // Determine icon text (first letter or first 2 letters for clarity)
-        let iconText = planet.name.substring(0, 2);
-        if (planet.name === "Earth") iconText = "Ea";
-        if (planet.name === "Uranus") iconText = "Ur";
-        
-        planetCard.innerHTML = `
-            <div class="planet-icon" style="background: radial-gradient(circle at 30% 30%, ${planet.color}, ${darkenColor(planet.color, 0.3)});">
-                ${iconText}
-            </div>
-            <h4>${planet.name}</h4>
-            <p>${getPlanetTagline(planet.name)}</p>
-            <div class="planet-type">${planet.type}</div>
-        `;
-        
-        planetCard.addEventListener('click', () => {
-            selectPlanet(planet, index);
-            // Scroll to top of info panel
-            document.querySelector('.info-panel').scrollIntoView({ behavior: 'smooth' });
-        });
-        
-        planetsGrid.appendChild(planetCard);
-    });
-}
-
-// Get a tagline for each planet
-function getPlanetTagline(planetName) {
-    const taglines = {
-        "Mercury": "Swift Messenger",
-        "Venus": "Morning Star",
-        "Earth": "Blue Marble",
-        "Mars": "Red Planet",
-        "Jupiter": "King of Planets",
-        "Saturn": "Lord of the Rings",
-        "Uranus": "Sideways Planet",
-        "Neptune": "Windy Giant"
-    };
-    return taglines[planetName] || "Planet";
-}
-
-// Update planet position based on orbit
+// ==========================================
+// UPDATE PLANET POSITION
+// ==========================================
 function updatePlanetPosition(planetElement, planet, index) {
-    const angle = time / planet.orbitPeriod * Math.PI * 2;
+    const angle = (time / planet.orbitPeriod) * Math.PI * 2;
     const x = Math.cos(angle) * planet.distance * distanceMultiplier;
-    const y = Math.sin(angle) * planet.distance * distanceMultiplier * 0.6; // Elliptical factor
+    const y = Math.sin(angle) * planet.distance * distanceMultiplier * 0.6;
     
-    // Apply styles
     planetElement.style.left = `calc(50% + ${x}px)`;
     planetElement.style.top = `calc(50% + ${y}px)`;
-    planetElement.style.width = `${planet.radius * sizeMultiplier}px`;
-    planetElement.style.height = `${planet.radius * sizeMultiplier}px`;
-    planetElement.style.background = `radial-gradient(circle at 30% 30%, ${planet.color}, ${darkenColor(planet.color, 0.3)})`;
+    
+    const currentRadius = planet.radius * sizeMultiplier;
+    planetElement.style.width = `${currentRadius}px`;
+    planetElement.style.height = `${currentRadius}px`;
+    
+    const darkerColor = darkenColor(planet.color, 0.3);
+    planetElement.style.background = `radial-gradient(circle at 30% 30%, ${planet.color}, ${darkerColor})`;
     planetElement.style.boxShadow = `inset -5px -5px 10px rgba(0,0,0,0.5), 0 0 10px ${planet.color}`;
     
-    // Rotate the planet
     const rotation = time * planet.rotationSpeed * speedMultiplier * 10;
     planetElement.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
 }
 
-// Darken a color
+// ==========================================
+// UTILITY FUNCTIONS
+// ==========================================
 function darkenColor(color, factor) {
-    // Simple color darkening for gradients
     if (color.startsWith('#')) {
         let r = parseInt(color.slice(1, 3), 16);
         let g = parseInt(color.slice(3, 5), 16);
@@ -295,40 +300,30 @@ function darkenColor(color, factor) {
     return color;
 }
 
-// Select a planet to show information
 function selectPlanet(planet, index) {
-    // Remove selected class from all planets
+    console.log(`Selected planet: ${planet.name}`);
+    
     document.querySelectorAll('.planet').forEach(p => {
         p.classList.remove('selected');
     });
     
-    // Remove selected class from all planet cards
-    document.querySelectorAll('.planet-card').forEach(card => {
-        card.classList.remove('selected-card');
-    });
-    
-    // Add selected class to clicked planet
     const planetElement = document.querySelector(`.planet[data-index="${index}"]`);
     if (planetElement) {
         planetElement.classList.add('selected');
     }
     
-    // Add selected class to corresponding planet card
-    const planetCard = document.querySelector(`.planet-card[data-index="${index}"]`);
-    if (planetCard) {
-        planetCard.classList.add('selected-card');
-    }
-    
-    // Update selected planet
     selectedPlanet = planet;
     
-    // Hide default info and show planet info
-    defaultInfo.style.display = 'none';
-    planetInfoDiv.innerHTML = generatePlanetInfoHTML(planet);
-    planetInfoDiv.classList.add('active');
+    if (defaultInfo) {
+        defaultInfo.style.display = 'none';
+    }
+    
+    if (planetInfoDiv) {
+        planetInfoDiv.innerHTML = generatePlanetInfoHTML(planet);
+        planetInfoDiv.classList.add('active');
+    }
 }
 
-// Generate HTML for planet information
 function generatePlanetInfoHTML(planet) {
     let factsHTML = '';
     for (const [key, value] of Object.entries(planet.facts)) {
@@ -350,10 +345,12 @@ function generatePlanetInfoHTML(planet) {
             <div class="detail-label">Position in Solar System</div>
             <div class="detail-value">${getPlanetPosition(planet.name)} from the Sun</div>
         </div>
+        <a href="${planet.pageUrl}" class="btn" style="margin-top: 20px; text-decoration: none; display: inline-flex;">
+            <i class="fas fa-external-link-alt"></i> Learn More About ${planet.name}
+        </a>
     `;
 }
 
-// Get planet position description
 function getPlanetPosition(planetName) {
     const positions = {
         "Mercury": "1st (closest)",
@@ -365,137 +362,305 @@ function getPlanetPosition(planetName) {
         "Uranus": "7th",
         "Neptune": "8th (farthest)"
     };
-    return positions[planetName];
+    return positions[planetName] || "Unknown";
 }
 
-// Setup event listeners for controls
+// ==========================================
+// HOME BUTTON FUNCTIONALITY
+// ==========================================
+function setupHomeButton() {
+    if (homeBtn && exploreSection) {
+        homeBtn.addEventListener('click', function(e) {
+            // Only prevent default if we're already on index.html
+            // This allows the link to work normally if on another page
+            if (window.location.pathname.includes('index.html') || window.location.pathname === '/' || window.location.pathname === '') {
+                e.preventDefault();
+                
+                exploreSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+                
+                exploreSection.classList.add('section-highlight');
+                
+                setTimeout(() => {
+                    exploreSection.classList.remove('section-highlight');
+                }, 2000);
+                
+                console.log("Scrolled to Explore Each Planet section");
+            }
+        });
+    }
+}
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
 function setupEventListeners() {
-    // Speed control
-    speedControl.addEventListener('input', function() {
-        const value = parseInt(this.value);
-        speedMultiplier = value / 50; // Normalized to 1 at 50
-        
-        // Update label
-        if (value < 20) speedValue.textContent = "Very Slow";
-        else if (value < 40) speedValue.textContent = "Slow";
-        else if (value < 60) speedValue.textContent = "Normal";
-        else if (value < 80) speedValue.textContent = "Fast";
-        else speedValue.textContent = "Very Fast";
-    });
+    // Home Button
+    setupHomeButton();
     
-    // Size control
-    sizeControl.addEventListener('input', function() {
-        const value = parseInt(this.value);
-        sizeMultiplier = value / 100; // Normalized to 1 at 100
-        
-        // Update label
-        if (value < 40) sizeValue.textContent = "Small";
-        else if (value < 70) sizeValue.textContent = "Medium";
-        else if (value < 120) sizeValue.textContent = "Normal";
-        else if (value < 160) sizeValue.textContent = "Large";
-        else sizeValue.textContent = "Very Large";
-        
-        // Update orbit sizes
-        updateOrbitSizes();
-    });
+    // Speed Control
+    if (speedControl) {
+        speedControl.addEventListener('input', function() {
+            const value = parseInt(this.value);
+            speedMultiplier = value / 50;
+            
+            if (speedValue) {
+                if (value < 20) speedValue.textContent = "Very Slow";
+                else if (value < 40) speedValue.textContent = "Slow";
+                else if (value < 60) speedValue.textContent = "Normal";
+                else if (value < 80) speedValue.textContent = "Fast";
+                else speedValue.textContent = "Very Fast";
+            }
+        });
+    }
     
-    // Distance control
-    distanceControl.addEventListener('input', function() {
-        const value = parseInt(this.value);
-        distanceMultiplier = value / 100; // Normalized to 1 at 100
-        
-        // Update label
-        if (value < 60) distanceValue.textContent = "Compact";
-        else if (value < 90) distanceValue.textContent = "Normal";
-        else if (value < 120) distanceValue.textContent = "Expanded";
-        else distanceValue.textContent = "Very Expanded";
-        
-        // Update orbit sizes
-        updateOrbitSizes();
-    });
+    // Size Control
+    if (sizeControl) {
+        sizeControl.addEventListener('input', function() {
+            const value = parseInt(this.value);
+            sizeMultiplier = value / 100;
+            
+            if (sizeValue) {
+                if (value < 70) sizeValue.textContent = "Small";
+                else if (value < 120) sizeValue.textContent = "Normal";
+                else sizeValue.textContent = "Large";
+            }
+        });
+    }
     
-    // Play/Pause button for solar system animation
-    playPauseBtn.addEventListener('click', function() {
-        isAnimating = !isAnimating;
-        
-        if (isAnimating) {
-            this.innerHTML = '<i class="fas fa-pause"></i> Pause';
-            animate();
-        } else {
-            this.innerHTML = '<i class="fas fa-play"></i> Play';
-            cancelAnimationFrame(animationId);
-        }
-    });
+    // Distance Control (if exists)
+    if (distanceControl) {
+        distanceControl.addEventListener('input', function() {
+            const value = parseInt(this.value);
+            distanceMultiplier = value / 100;
+            
+            if (distanceValue) {
+                if (value < 60) distanceValue.textContent = "Compact";
+                else if (value < 120) distanceValue.textContent = "Normal";
+                else distanceValue.textContent = "Expanded";
+            }
+            
+            updateOrbitSizes();
+        });
+    }
     
-    // Reset view button
-    resetViewBtn.addEventListener('click', function() {
-        // Reset controls
-        speedControl.value = 50;
-        sizeControl.value = 100;
-        distanceControl.value = 100;
-        speedMultiplier = 1;
-        sizeMultiplier = 1;
-        distanceMultiplier = 1;
-        speedValue.textContent = "Normal";
-        sizeValue.textContent = "Normal";
-        distanceValue.textContent = "Normal";
-        
-        // Reset time
-        time = 0;
-        
-        // Update orbits
-        updateOrbitSizes();
-        updateOrbitsVisibility();
-        updateLabelsVisibility();
-        
-        // Deselect planet
-        if (selectedPlanet) {
-            document.querySelectorAll('.planet').forEach(p => {
-                p.classList.remove('selected');
-            });
-            document.querySelectorAll('.planet-card').forEach(card => {
-                card.classList.remove('selected-card');
-            });
-            selectedPlanet = null;
-            defaultInfo.style.display = 'block';
-            planetInfoDiv.classList.remove('active');
-        }
-    });
+    // Play/Pause
+    if (playPauseBtn) {
+        playPauseBtn.addEventListener('click', function() {
+            isAnimating = !isAnimating;
+            
+            if (isAnimating) {
+                this.innerHTML = '<i class="fas fa-pause"></i> <span>Pause</span>';
+                animate();
+            } else {
+                this.innerHTML = '<i class="fas fa-play"></i> <span>Play</span>';
+                cancelAnimationFrame(animationId);
+            }
+        });
+    }
     
-    // Toggle orbits button
-    toggleOrbitsBtn.addEventListener('click', function() {
-        showOrbits = !showOrbits;
-        this.innerHTML = showOrbits ? 
-            '<i class="fas fa-circle"></i> Hide Orbits' : 
-            '<i class="fas fa-circle"></i> Show Orbits';
-        updateOrbitsVisibility();
-    });
+    // Reset
+    if (resetViewBtn) {
+        resetViewBtn.addEventListener('click', resetSolarSystem);
+    }
     
-    // Toggle labels button
-    toggleLabelsBtn.addEventListener('click', function() {
-        showLabels = !showLabels;
-        this.innerHTML = showLabels ? 
-            '<i class="fas fa-tag"></i> Hide Labels' : 
-            '<i class="fas fa-tag"></i> Show Labels';
-        updateLabelsVisibility();
-    });
+    // Toggle Orbits
+    if (toggleOrbitsBtn) {
+        toggleOrbitsBtn.addEventListener('click', function() {
+            showOrbits = !showOrbits;
+            this.innerHTML = showOrbits ? 
+                '<i class="fas fa-circle-notch"></i> <span>Orbits</span>' : 
+                '<i class="fas fa-circle"></i> <span>Orbits</span>';
+            updateOrbitsVisibility();
+        });
+    }
+    
+    // Toggle Labels
+    if (toggleLabelsBtn) {
+        toggleLabelsBtn.addEventListener('click', function() {
+            showLabels = !showLabels;
+            this.innerHTML = showLabels ? 
+                '<i class="fas fa-tags"></i> <span>Labels</span>' : 
+                '<i class="fas fa-tag"></i> <span>Labels</span>';
+            updateLabelsVisibility();
+        });
+    }
+    
+    // Scroll to Top
+    if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', handleKeyboardShortcuts);
+    
+    console.log("Event listeners set up successfully!");
 }
 
-// Update orbit sizes based on multipliers
+// ==========================================
+// KEYBOARD SHORTCUTS
+// ==========================================
+function handleKeyboardShortcuts(event) {
+    if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
+        return;
+    }
+    
+    switch(event.code) {
+        case 'Space':
+            event.preventDefault();
+            if (playPauseBtn) playPauseBtn.click();
+            break;
+        
+        case 'KeyO':
+            event.preventDefault();
+            if (toggleOrbitsBtn) toggleOrbitsBtn.click();
+            break;
+        
+        case 'KeyL':
+            event.preventDefault();
+            if (toggleLabelsBtn) toggleLabelsBtn.click();
+            break;
+        
+        case 'KeyR':
+            event.preventDefault();
+            if (resetViewBtn) resetViewBtn.click();
+            break;
+        
+        case 'KeyH':
+            event.preventDefault();
+            if (homeBtn) homeBtn.click();
+            break;
+        
+        case 'Digit1':
+        case 'Digit2':
+        case 'Digit3':
+        case 'Digit4':
+        case 'Digit5':
+        case 'Digit6':
+        case 'Digit7':
+        case 'Digit8':
+            event.preventDefault();
+            const planetIndex = parseInt(event.key) - 1;
+            if (planetIndex >= 0 && planetIndex < planets.length) {
+                selectPlanet(planets[planetIndex], planetIndex);
+            }
+            break;
+        
+        case 'ArrowUp':
+            event.preventDefault();
+            if (speedControl) {
+                speedControl.value = Math.min(100, parseInt(speedControl.value) + 10);
+                speedControl.dispatchEvent(new Event('input'));
+            }
+            break;
+        
+        case 'ArrowDown':
+            event.preventDefault();
+            if (speedControl) {
+                speedControl.value = Math.max(0, parseInt(speedControl.value) - 10);
+                speedControl.dispatchEvent(new Event('input'));
+            }
+            break;
+        
+        case 'Enter':
+            event.preventDefault();
+            if (selectedPlanet && selectedPlanet.pageUrl) {
+                window.location.href = selectedPlanet.pageUrl;
+            }
+            break;
+    }
+}
+
+// ==========================================
+// RESET SOLAR SYSTEM
+// ==========================================
+function resetSolarSystem() {
+    console.log("Resetting Solar System...");
+    
+    if (speedControl) speedControl.value = 50;
+    if (sizeControl) sizeControl.value = 100;
+    if (distanceControl) distanceControl.value = 100;
+    
+    speedMultiplier = 1;
+    sizeMultiplier = 1;
+    distanceMultiplier = 1;
+    
+    if (speedValue) speedValue.textContent = "Normal";
+    if (sizeValue) sizeValue.textContent = "Normal";
+    if (distanceValue) distanceValue.textContent = "Normal";
+    
+    time = 0;
+    
+    showOrbits = true;
+    showLabels = true;
+    
+    if (toggleOrbitsBtn) {
+        toggleOrbitsBtn.innerHTML = '<i class="fas fa-circle-notch"></i> <span>Orbits</span>';
+    }
+    if (toggleLabelsBtn) {
+        toggleLabelsBtn.innerHTML = '<i class="fas fa-tags"></i> <span>Labels</span>';
+    }
+    
+    updateOrbitSizes();
+    updateOrbitsVisibility();
+    updateLabelsVisibility();
+    
+    document.querySelectorAll('.planet').forEach(p => {
+        p.classList.remove('selected');
+    });
+    
+    selectedPlanet = null;
+    
+    if (defaultInfo) {
+        defaultInfo.style.display = 'block';
+    }
+    if (planetInfoDiv) {
+        planetInfoDiv.classList.remove('active');
+        planetInfoDiv.innerHTML = '';
+    }
+    
+    if (!isAnimating) {
+        isAnimating = true;
+        if (playPauseBtn) {
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i> <span>Pause</span>';
+        }
+        animate();
+    }
+    
+    // Scroll back to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    console.log("Solar System reset complete!");
+}
+
+// ==========================================
+// UPDATE FUNCTIONS
+// ==========================================
 function updateOrbitSizes() {
     const orbits = document.querySelectorAll('.orbit');
     const baseSizes = [200, 280, 360, 440, 580, 740, 880, 1020];
     
     orbits.forEach((orbit, index) => {
-        const baseSize = baseSizes[index];
-        const newSize = baseSize * distanceMultiplier;
-        
-        orbit.style.width = `${newSize}px`;
-        orbit.style.height = `${newSize}px`;
+        if (index < baseSizes.length) {
+            const newSize = baseSizes[index] * distanceMultiplier;
+            orbit.style.width = `${newSize}px`;
+            orbit.style.height = `${newSize}px`;
+        }
     });
 }
 
-// Update orbit visibility
 function updateOrbitsVisibility() {
     const orbits = document.querySelectorAll('.orbit');
     orbits.forEach(orbit => {
@@ -503,7 +668,6 @@ function updateOrbitsVisibility() {
     });
 }
 
-// Update planet labels visibility
 function updateLabelsVisibility() {
     const labels = document.querySelectorAll('.planet-label');
     labels.forEach(label => {
@@ -511,12 +675,13 @@ function updateLabelsVisibility() {
     });
 }
 
-// Animation loop
+// ==========================================
+// ANIMATION LOOP
+// ==========================================
 function animate() {
     if (isAnimating) {
         time += 0.01 * speedMultiplier;
         
-        // Update all planets
         document.querySelectorAll('.planet').forEach(planetElement => {
             const index = parseInt(planetElement.dataset.index);
             const planet = planets[index];
@@ -527,33 +692,58 @@ function animate() {
     }
 }
 
-// Initialize when page loads
-window.addEventListener('DOMContentLoaded', initSolarSystem);
+// ==========================================
+// WINDOW RESIZE
+// ==========================================
+function handleResize() {
+    const container = document.querySelector('.solar-system-container');
+    if (!container) return;
+    
+    const containerWidth = container.offsetWidth;
+    
+    if (containerWidth < 500) {
+        distanceMultiplier = Math.min(distanceMultiplier, 0.6);
+    } else if (containerWidth < 700) {
+        distanceMultiplier = Math.min(distanceMultiplier, 0.8);
+    }
+    
+    updateOrbitSizes();
+}
 
-// Add keyboard shortcuts
-document.addEventListener('keydown', function(event) {
-    // Space bar to play/pause solar system animation
-    if (event.code === 'Space') {
-        event.preventDefault();
-        playPauseBtn.click();
-    }
-    
-    // Number keys 1-8 to select planets
-    const keyNum = parseInt(event.key);
-    if (keyNum >= 1 && keyNum <= 8) {
-        event.preventDefault();
-        selectPlanet(planets[keyNum - 1], keyNum - 1);
-    }
-    
-    // O key to toggle orbits
-    if (event.code === 'KeyO') {
-        event.preventDefault();
-        toggleOrbitsBtn.click();
-    }
-    
-    // L key to toggle labels
-    if (event.code === 'KeyL') {
-        event.preventDefault();
-        toggleLabelsBtn.click();
-    }
+let resizeTimeout;
+window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(handleResize, 250);
 });
+
+// ==========================================
+// DOCUMENT READY
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM Content Loaded - Starting Solar System App");
+    
+    initSolarSystem();
+    handleResize();
+});
+
+// ==========================================
+// CONSOLE WELCOME
+// ==========================================
+console.log(`
+╔═══════════════════════════════════════════════════════╗
+║           INTERACTIVE SOLAR SYSTEM APP                ║
+║               Created by eungobs                      ║
+╠═══════════════════════════════════════════════════════╣
+║  Keyboard Shortcuts:                                  ║
+║  • Space      - Play/Pause animation                  ║
+║  • 1-8        - Select planet (Mercury to Neptune)    ║
+║  • O          - Toggle orbit lines                    ║
+║  • L          - Toggle planet labels                  ║
+║  • R          - Reset all settings                    ║
+║  • H          - Scroll to Explore section (Home)      ║
+║  • ↑/↓        - Increase/Decrease speed               ║
+║  • Enter      - Go to selected planet page            ║
+║                                                       ║
+║  Home Button: Scrolls to "Explore Each Planet"        ║
+╚═══════════════════════════════════════════════════════╝
+`);

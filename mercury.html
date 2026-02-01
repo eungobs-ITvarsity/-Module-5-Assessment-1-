@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 
+    ============================================
+    MERCURY - PLANET HOME PAGE
+    ============================================
+    Description: Dedicated page for Mercury with detailed
+                 information about the planet.
+    ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercury - The Swift Planet | Solar System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="planet-page mercury-page">
+    <div class="container">
+        
+        <!-- Navigation Bar -->
+        <nav class="planet-nav">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Solar System
+            </a>
+            <div class="nav-planets">
+                <a href="venus.html" class="nav-planet-link">Next: Venus <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </nav>
+        
+        <!-- Planet Header -->
+        <header class="planet-header" style="--planet-color: #A9A9A9;">
+            <div class="planet-hero">
+                <div class="planet-hero-icon mercury-hero-icon"></div>
+                <div class="planet-hero-info">
+                    <h1>Mercury</h1>
+                    <p class="planet-tagline">The Swift Messenger</p>
+                    <p class="planet-position">1st Planet from the Sun</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="planet-main-content">
+            
+            <!-- Overview Section -->
+            <section class="planet-section">
+                <h2><i class="fas fa-info-circle"></i> Overview</h2>
+                <p class="planet-overview">
+                    Mercury is the smallest and innermost planet in the Solar System. Its orbit around the Sun takes 87.97 Earth days, the shortest of all the planets. Mercury is named after the Roman deity Mercury, the messenger of the gods. It has no natural satellites.
+                </p>
+                <p class="planet-overview">
+                    Mercury's surface appears heavily cratered and is similar in appearance to the Moon, indicating that it has been geologically inactive for billions of years. Despite being closest to the Sun, Mercury is not the hottest planet – that title goes to Venus.
+                </p>
+            </section>
+            
+            <!-- Quick Facts Section -->
+            <section class="planet-section">
+                <h2><i class="fas fa-list"></i> Quick Facts</h2>
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <i class="fas fa-ruler"></i>
+                        <h3>Diameter</h3>
+                        <p>4,879 km</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-weight-hanging"></i>
+                        <h3>Mass</h3>
+                        <p>3.285 × 10²³ kg</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-clock"></i>
+                        <h3>Orbit Period</h3>
+                        <p>88 Earth Days</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-sync"></i>
+                        <h3>Day Length</h3>
+                        <p>59 Earth Days</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-thermometer-half"></i>
+                        <h3>Surface Temperature</h3>
+                        <p>-173°C to 427°C</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-moon"></i>
+                        <h3>Moons</h3>
+                        <p>0 (None)</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-ring"></i>
+                        <h3>Ring System</h3>
+                        <p>No</p>
+                    </div>
+                    <div class="fact-item">
+                        <i class="fas fa-mountain"></i>
+                        <h3>Planet Type</h3>
+                        <p>Terrestrial</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Detailed Information Section -->
+            <section class="planet-section">
+                <h2><i class="fas fa-book"></i> Detailed Information</h2>
+                
+                <div class="info-card">
+                    <h3>Surface & Composition</h3>
+                    <p>Mercury's surface is similar to Earth's Moon, covered with impact craters, smooth plains, and cliffs. The planet has a large iron core that makes up about 85% of its radius. This is proportionally larger than any other planet in the Solar System.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Atmosphere</h3>
+                    <p>Mercury has an extremely thin atmosphere called an "exosphere" made up of oxygen, sodium, hydrogen, helium, and potassium. This thin atmosphere means Mercury cannot retain heat, causing extreme temperature variations between day and night.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Exploration History</h3>
+                    <p>Mercury has been visited by two spacecraft: Mariner 10 (1974-1975) and MESSENGER (2008-2015). The BepiColombo mission, launched in 2018, is currently en route to Mercury and will arrive in 2025.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Interesting Facts</h3>
+                    <ul>
+                        <li>A year on Mercury is only 88 Earth days, but a day lasts 59 Earth days</li>
+                        <li>Mercury has ice at its poles despite being so close to the Sun</li>
+                        <li>The Caloris Basin on Mercury is one of the largest impact craters in the Solar System</li>
+                        <li>Mercury shrinks as it cools – it has shrunk by about 14 km in diameter</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Navigation to Other Planets -->
+            <section class="planet-section">
+                <h2><i class="fas fa-globe"></i> Explore Other Planets</h2>
+                <div class="other-planets-grid">
+                    <a href="venus.html" class="other-planet-card" style="--planet-color: #FFA500;">
+                        <span class="planet-mini-icon venus-mini"></span>
+                        <span>Venus</span>
+                    </a>
+                    <a href="earth.html" class="other-planet-card" style="--planet-color: #1E90FF;">
+                        <span class="planet-mini-icon earth-mini"></span>
+                        <span>Earth</span>
+                    </a>
+                    <a href="mars.html" class="other-planet-card" style="--planet-color: #FF4500;">
+                        <span class="planet-mini-icon mars-mini"></span>
+                        <span>Mars</span>
+                    </a>
+                    <a href="jupiter.html" class="other-planet-card" style="--planet-color: #FFD700;">
+                        <span class="planet-mini-icon jupiter-mini"></span>
+                        <span>Jupiter</span>
+                    </a>
+                    <a href="saturn.html" class="other-planet-card" style="--planet-color: #F0E68C;">
+                        <span class="planet-mini-icon saturn-mini"></span>
+                        <span>Saturn</span>
+                    </a>
+                    <a href="uranus.html" class="other-planet-card" style="--planet-color: #AFEEEE;">
+                        <span class="planet-mini-icon uranus-mini"></span>
+                        <span>Uranus</span>
+                    </a>
+                    <a href="neptune.html" class="other-planet-card" style="--planet-color: #4169E1;">
+                        <span class="planet-mini-icon neptune-mini"></span>
+                        <span>Neptune</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Interactive Solar System Model | Created by eungobs</p>
+            <a href="index.html" class="footer-home-link">
+                <i class="fas fa-home"></i> Return to Solar System
+            </a>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,160 +1,381 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- 
+    ============================================
+    INTERACTIVE SOLAR SYSTEM - MAIN PAGE
+    ============================================
+    Author: eungobs
+    Description: An interactive visualization of our solar system
+                 featuring all 8 planets with beautiful animations.
+    ============================================
+    -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Interactive Solar System - 8 Planets</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Stars Background -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    
     <div class="container">
+        
+        <!-- Home Button (Fixed Position) - Updated to link to explore section -->
+        <a href="#explore" class="planets-btn" id="planets-btn">
+            <i class="fas fa-home"></i>
+            <span>Planets
+        </a>
+        
+        <!-- Header Section -->
         <header>
-            <h1><i class="fas fa-globe-americas"></i> Interactive Solar System</h1>
+            <h1><i class="fas fa-solar-panel"></i> Interactive Solar System</h1>
             <p class="subtitle">Explore Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus & Neptune</p>
+            <p class="instruction">
+                <i class="fas fa-hand-pointer"></i> Click on any planet to see details | 
+                <i class="fas fa-mouse"></i> Double-click to visit planet page
+            </p>
         </header>
         
+        <!-- Main Content Area -->
         <div class="main-content">
+            
+            <!-- Solar System Visualization -->
             <div class="solar-system-container">
-                <div class="sun">
+                <!-- The Sun -->
+                <div class="sun" id="sun">
                     <div class="sun-core"></div>
-                    <div class="sun-glare"></div>
-                    <div class="sun-label">SUN</div>
+                    <div class="sun-corona"></div>
+                    <div class="sun-flare"></div>
+                    <span class="sun-label">SUN</span>
                 </div>
                 
-                <!-- Planets will be added dynamically with JavaScript -->
-                <div id="planet-container"></div>
+                <!-- Mercury Orbit -->
+                <div class="orbit" id="mercury-orbit">
+                    <div class="planet" id="mercury" data-planet="mercury">
+                        <span class="planet-label" id="mercury-label">Mercury</span>
+                    </div>
+                </div>
                 
-                <!-- Orbit lines -->
-                <div class="orbit" id="orbit-1"></div>
-                <div class="orbit" id="orbit-2"></div>
-                <div class="orbit" id="orbit-3"></div>
-                <div class="orbit" id="orbit-4"></div>
-                <div class="orbit" id="orbit-5"></div>
-                <div class="orbit" id="orbit-6"></div>
-                <div class="orbit" id="orbit-7"></div>
-                <div class="orbit" id="orbit-8"></div>
+                <!-- Venus Orbit -->
+                <div class="orbit" id="venus-orbit">
+                    <div class="planet" id="venus" data-planet="venus">
+                        <span class="planet-label" id="venus-label">Venus</span>
+                    </div>
+                </div>
+                
+                <!-- Earth Orbit -->
+                <div class="orbit" id="earth-orbit">
+                    <div class="planet" id="earth" data-planet="earth">
+                        <div class="moon-orbit">
+                            <div class="moon"></div>
+                        </div>
+                        <span class="planet-label" id="earth-label">Earth</span>
+                    </div>
+                </div>
+                
+                <!-- Mars Orbit -->
+                <div class="orbit" id="mars-orbit">
+                    <div class="planet" id="mars" data-planet="mars">
+                        <span class="planet-label" id="mars-label">Mars</span>
+                    </div>
+                </div>
+                
+                <!-- Jupiter Orbit -->
+                <div class="orbit" id="jupiter-orbit">
+                    <div class="planet" id="jupiter" data-planet="jupiter">
+                        <span class="planet-label" id="jupiter-label">Jupiter</span>
+                    </div>
+                </div>
+                
+                <!-- Saturn Orbit -->
+                <div class="orbit" id="saturn-orbit">
+                    <div class="planet" id="saturn" data-planet="saturn">
+                        <div class="saturn-ring"></div>
+                        <span class="planet-label" id="saturn-label">Saturn</span>
+                    </div>
+                </div>
+                
+                <!-- Uranus Orbit -->
+                <div class="orbit" id="uranus-orbit">
+                    <div class="planet" id="uranus" data-planet="uranus">
+                        <span class="planet-label" id="uranus-label">Uranus</span>
+                    </div>
+                </div>
+                
+                <!-- Neptune Orbit -->
+                <div class="orbit" id="neptune-orbit">
+                    <div class="planet" id="neptune" data-planet="neptune">
+                        <span class="planet-label" id="neptune-label">Neptune</span>
+                    </div>
+                </div>
             </div>
             
+            <!-- Controls Panel -->
             <div class="controls-panel">
-                <h2><i class="fas fa-cogs"></i> System Controls</h2>
+                <h2><i class="fas fa-sliders-h"></i> Controls</h2>
                 
                 <div class="control-group">
-                    <label for="speed-control">Orbit Speed:</label>
+                    <label for="speed-control">
+                        <i class="fas fa-tachometer-alt"></i> Orbit Speed
+                    </label>
                     <input type="range" id="speed-control" min="0" max="100" value="50">
-                    <span id="speed-value">Normal</span>
+                    <span id="speed-value" class="control-value">Normal</span>
                 </div>
                 
                 <div class="control-group">
-                    <label for="size-control">Planet Size:</label>
-                    <input type="range" id="size-control" min="10" max="200" value="100">
-                    <span id="size-value">Normal</span>
-                </div>
-                
-                <div class="control-group">
-                    <label for="distance-control">Orbit Distance:</label>
-                    <input type="range" id="distance-control" min="50" max="150" value="100">
-                    <span id="distance-value">Normal</span>
+                    <label for="size-control">
+                        <i class="fas fa-expand-arrows-alt"></i> Planet Size
+                    </label>
+                    <input type="range" id="size-control" min="50" max="150" value="100">
+                    <span id="size-value" class="control-value">Normal</span>
                 </div>
                 
                 <div class="control-buttons">
-                    <button id="play-pause" class="btn">
-                        <i class="fas fa-pause"></i> Pause
+                    <button id="play-pause" class="btn btn-primary">
+                        <i class="fas fa-pause"></i>
+                        <span>Pause</span>
                     </button>
-                    <button id="reset-view" class="btn">
-                        <i class="fas fa-redo"></i> Reset
+                    <button id="reset-view" class="btn btn-secondary">
+                        <i class="fas fa-undo"></i>
+                        <span>Reset</span>
                     </button>
-                    <button id="toggle-orbits" class="btn">
-                        <i class="fas fa-circle"></i> Hide Orbits
+                    <button id="toggle-orbits" class="btn btn-secondary">
+                        <i class="fas fa-circle-notch"></i>
+                        <span>Orbits</span>
                     </button>
-                    <button id="toggle-labels" class="btn">
-                        <i class="fas fa-tag"></i> Hide Labels
+                    <button id="toggle-labels" class="btn btn-secondary">
+                        <i class="fas fa-tags"></i>
+                        <span>Labels</span>
                     </button>
                 </div>
                 
-                <div class="quick-facts">
-                    <h3><i class="fas fa-lightbulb"></i> Quick Facts</h3>
-                    <div class="facts-container">
-                        <div class="fact-card">
-                            <i class="fas fa-thermometer-full"></i>
-                            <h4>Hottest Planet</h4>
-                            <p>Venus (462°C)</p>
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <h3><i class="fas fa-star"></i> Solar System Facts</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-globe"></i>
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Planets</span>
                         </div>
-                        <div class="fact-card">
+                        <div class="stat-item">
+                            <i class="fas fa-fire"></i>
+                            <span class="stat-value">462°C</span>
+                            <span class="stat-label">Hottest (Venus)</span>
+                        </div>
+                        <div class="stat-item">
                             <i class="fas fa-expand"></i>
-                            <h4>Largest Planet</h4>
-                            <p>Jupiter</p>
+                            <span class="stat-value">Jupiter</span>
+                            <span class="stat-label">Largest</span>
                         </div>
-                        <div class="fact-card">
-                            <i class="fas fa-ring"></i>
-                            <h4>Most Rings</h4>
-                            <p>Saturn</p>
-                        </div>
-                        <div class="fact-card">
+                        <div class="stat-item">
                             <i class="fas fa-wind"></i>
-                            <h4>Windiest</h4>
-                            <p>Neptune</p>
+                            <span class="stat-value">2,100 km/h</span>
+                            <span class="stat-label">Neptune Winds</span>
                         </div>
                     </div>
                 </div>
             </div>
             
+            <!-- Information Panel -->
             <div class="info-panel">
                 <h2><i class="fas fa-info-circle"></i> Planet Information</h2>
-                <div class="planet-info-placeholder">
-                    <div class="default-info">
-                        <i class="fas fa-hand-pointer"></i>
-                        <h3>Click on a planet to see details</h3>
-                        <p>Select any planet in the solar system model to learn about its characteristics, size, and orbital period.</p>
+                <div class="planet-info-container">
+                    <div class="default-info" id="default-info">
+                        <div class="default-info-icon">
+                            <i class="fas fa-hand-pointer"></i>
+                        </div>
+                        <h3>Select a Planet</h3>
+                        <p>Click on any planet in the solar system to view detailed information about it.</p>
+                        <p class="tip"><i class="fas fa-lightbulb"></i> Tip: Double-click to visit the planet's dedicated page!</p>
                     </div>
                     <div id="planet-info" class="planet-info"></div>
                 </div>
-                
-                <div class="planet-comparison">
-                    <h3><i class="fas fa-balance-scale"></i> Size Comparison</h3>
-                    <div class="comparison-bar">
-                        <div class="comparison-planet" style="width: 10%; background-color: #A9A9A9;" title="Mercury">
-                            <span>M</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 15%; background-color: #FFA500;" title="Venus">
-                            <span>V</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 16%; background-color: #1E90FF;" title="Earth">
-                            <span>E</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 13%; background-color: #FF4500;" title="Mars">
-                            <span>M</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 45%; background-color: #FFD700;" title="Jupiter">
-                            <span>J</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 40%; background-color: #F0E68C;" title="Saturn">
-                            <span>S</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 30%; background-color: #AFEEEE;" title="Uranus">
-                            <span>U</span>
-                        </div>
-                        <div class="comparison-planet" style="width: 29%; background-color: #4169E1;" title="Neptune">
-                            <span>N</span>
-                        </div>
+            </div>
+        </div>
+        
+        <!-- Explore Each Planet Section -->
+        <section class="explore-section" id="explore">
+            <div class="section-header">
+                <h2><i class="fas fa-rocket"></i> Explore Each Planet</h2>
+                <p>Click on any planet card to visit its dedicated page with detailed information</p>
+            </div>
+            
+            <div class="planet-cards-container">
+                <!-- Mercury Card -->
+                <a href="mercury.html" class="planet-card" data-planet="mercury">
+                    <div class="card-glow"></div>
+                    <div class="card-planet mercury-card-planet">
+                        <div class="card-planet-shine"></div>
                     </div>
-                    <p class="comparison-note">Relative sizes of the 8 planets (not to scale with distances)</p>
-                </div>
+                    <div class="card-content">
+                        <h3>Mercury</h3>
+                        <p class="card-tagline">The Swift Planet</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 4,879 km</span>
+                            <span><i class="fas fa-clock"></i> 88 days</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Venus Card -->
+                <a href="venus.html" class="planet-card" data-planet="venus">
+                    <div class="card-glow"></div>
+                    <div class="card-planet venus-card-planet">
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Venus</h3>
+                        <p class="card-tagline">The Morning Star</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 12,104 km</span>
+                            <span><i class="fas fa-fire"></i> 462°C</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Earth Card -->
+                <a href="earth.html" class="planet-card" data-planet="earth">
+                    <div class="card-glow"></div>
+                    <div class="card-planet earth-card-planet">
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Earth</h3>
+                        <p class="card-tagline">Our Home Planet</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 12,756 km</span>
+                            <span><i class="fas fa-moon"></i> 1 Moon</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Mars Card -->
+                <a href="mars.html" class="planet-card" data-planet="mars">
+                    <div class="card-glow"></div>
+                    <div class="card-planet mars-card-planet">
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mars</h3>
+                        <p class="card-tagline">The Red Planet</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 6,792 km</span>
+                            <span><i class="fas fa-moon"></i> 2 Moons</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Jupiter Card -->
+                <a href="jupiter.html" class="planet-card" data-planet="jupiter">
+                    <div class="card-glow"></div>
+                    <div class="card-planet jupiter-card-planet">
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Jupiter</h3>
+                        <p class="card-tagline">King of Planets</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 142,984 km</span>
+                            <span><i class="fas fa-moon"></i> 79+ Moons</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Saturn Card -->
+                <a href="saturn.html" class="planet-card" data-planet="saturn">
+                    <div class="card-glow"></div>
+                    <div class="card-planet saturn-card-planet">
+                        <div class="card-ring"></div>
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Saturn</h3>
+                        <p class="card-tagline">The Ringed Planet</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 120,536 km</span>
+                            <span><i class="fas fa-ring"></i> Rings</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Uranus Card -->
+                <a href="uranus.html" class="planet-card" data-planet="uranus">
+                    <div class="card-glow"></div>
+                    <div class="card-planet uranus-card-planet">
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Uranus</h3>
+                        <p class="card-tagline">The Tilted Planet</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 51,118 km</span>
+                            <span><i class="fas fa-sync"></i> 98° Tilt</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Neptune Card -->
+                <a href="neptune.html" class="planet-card" data-planet="neptune">
+                    <div class="card-glow"></div>
+                    <div class="card-planet neptune-card-planet">
+                        <div class="card-planet-shine"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Neptune</h3>
+                        <p class="card-tagline">The Windy Giant</p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-ruler"></i> 49,528 km</span>
+                            <span><i class="fas fa-wind"></i> 2,100 km/h</span>
+                        </div>
+                        <span class="card-btn">
+                            Explore <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
             </div>
-        </div>
+        </section>
         
-        <div class="planet-details-panel">
-            <h2><i class="fas fa-list"></i> All 8 Planets</h2>
-            <div class="planets-grid">
-                <!-- Planets will be added by JavaScript -->
-            </div>
-        </div>
-        
+        <!-- Footer -->
         <footer>
-            <p>Interactive Solar System Model | Created by eungobs</p>
-            <p class="footer-note">This model shows the 8 planets of our solar system in their relative orbits around the Sun</p>
+            <div class="footer-content">
+                <p><i class="fas fa-rocket"></i> Interactive Solar System Model</p>
+                <p class="footer-author">Created by <strong>eungobs</strong></p>
+                <p class="footer-note">Explore all 8 planets of our amazing solar system!</p>
+            </div>
         </footer>
     </div>
+    
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scroll-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
     
     <script src="script.js"></script>
 </body>
